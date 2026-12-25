@@ -1,0 +1,158 @@
+{
+  "host": "macOS-26.6.2-arm64-arm-64bit",
+  "python": "3.12.16",
+  "exports": {
+    "17-fp32.tflite": {
+      "bytes": 7696,
+      "tensors": [
+        "float32",
+        "float32",
+        "float32",
+        "float32",
+        "float32",
+        "float32",
+        "float32",
+        "float32"
+      ],
+      "input": [
+        0.0,
+        0
+      ],
+      "output": [
+        0.0,
+        0
+      ],
+      "median_us": 0.792,
+      "p95_us": 0.834,
+      "max_abs_difference": 5.960464477539062e-07,
+      "sha256": "09d18a1c5ef915952246eb6ae2d77fe85337c5aef54d80980cfde8f6696d8edb"
+    },
+    "17-int8.tflite": {
+      "bytes": 4480,
+      "tensors": [
+        "int8",
+        "int32",
+        "int8",
+        "int32",
+        "int8",
+        "int8",
+        "int8",
+        "int8"
+      ],
+      "input": [
+        0.05066752806305885,
+        2
+      ],
+      "output": [
+        0.00390625,
+        -128
+      ],
+      "median_us": 0.75,
+      "p95_us": 0.792,
+      "max_abs_difference": 0.0723046362400055,
+      "sha256": "75424c3d7475086b9606f313fbd3b575fa4ca4cc1d160f867da70d6164c4ce2b"
+    },
+    "43-fp32.tflite": {
+      "bytes": 7692,
+      "tensors": [
+        "float32",
+        "float32",
+        "float32",
+        "float32",
+        "float32",
+        "float32",
+        "float32",
+        "float32"
+      ],
+      "input": [
+        0.0,
+        0
+      ],
+      "output": [
+        0.0,
+        0
+      ],
+      "median_us": 0.792,
+      "p95_us": 0.834,
+      "max_abs_difference": 1.1920928955078125e-06,
+      "sha256": "25447d8b268cfcee0cb837cbc524b008096d398bf940e7c24c2ad0b42b4f55f1"
+    },
+    "43-int8.tflite": {
+      "bytes": 4480,
+      "tensors": [
+        "int8",
+        "int32",
+        "int8",
+        "int32",
+        "int8",
+        "int8",
+        "int8",
+        "int8"
+      ],
+      "input": [
+        0.05066752806305885,
+        2
+      ],
+      "output": [
+        0.00390625,
+        -128
+      ],
+      "median_us": 0.75,
+      "p95_us": 0.792,
+      "max_abs_difference": 0.08401000499725342,
+      "sha256": "b1aa73cbd35ad20c45ee4b04dc87dca8e310e6fcb55e76eb3f19a623d899d3b5"
+    },
+    "89-fp32.tflite": {
+      "bytes": 7692,
+      "tensors": [
+        "float32",
+        "float32",
+        "float32",
+        "float32",
+        "float32",
+        "float32",
+        "float32",
+        "float32"
+      ],
+      "input": [
+        0.0,
+        0
+      ],
+      "output": [
+        0.0,
+        0
+      ],
+      "median_us": 0.792,
+      "p95_us": 0.834,
+      "max_abs_difference": 1.1920928955078125e-06,
+      "sha256": "24354771e0a27e9b73d906f89b6e3684aceba5bad22a616b1ea135f3dc43e92d"
+    },
+    "89-int8.tflite": {
+      "bytes": 4480,
+      "tensors": [
+        "int8",
+        "int32",
+        "int8",
+        "int32",
+        "int8",
+        "int8",
+        "int8",
+        "int8"
+      ],
+      "input": [
+        0.05066752806305885,
+        2
+      ],
+      "output": [
+        0.00390625,
+        -128
+      ],
+      "median_us": 0.75,
+      "p95_us": 0.792,
+      "max_abs_difference": 0.07157492637634277,
+      "sha256": "daf4efd04eb3f4fd0520727ef29bb6d12307eef9609cbd3f61cfe0be2a014b48"
+    }
+  },
+  "parameter_bytes": 6040,
+  "payload_bytes": 8214400
+}
