@@ -46,6 +46,42 @@ A clean local replay reproduced the lock and all 630 rows of [scores.csv](../res
 
 The additional [accuracy analysis](../har/uncertainty.py) resamples nine test participants with replacement 20,000 times using RNG seed 240. It keeps each person's overlapping windows together, averages repetitions and local source scores within person, then weights by window count to match pooled accuracy. Each draw uses the same people for all methods. Intervals are the 2.5th and 97.5th percentiles, conditional on this training set and these fitted models. The INT8 minus float interval spans −0.36 to +0.15 percentage points. The stored scores do not suffice to reconstruct pooled macro-F1 under resampling. This descriptive analysis did not affect selection.
 
+## Interpreting the results
+
+The [participant bootstrap](../results/accuracy_intervals.csv) gave a 95% interval of 77.26–91.60% for FedAvg accuracy. The paired difference from local-only training ranged from +11.43 to +15.84 percentage points. Against centralized training it ranged from −5.11 to +2.61 points. Nine test participants provide limited precision. These intervals do not establish equivalence.
+
+![FedAvg predictions as percentages of each recorded activity](../results/confusion.png)
+
+Across repetitions the model classified 17.5% of sitting windows as standing and 16.2% of standing windows as sitting. Descending stairs had the lowest recall at 78.5%. The controlled activities and single sensor placement limit generalization.
+
+Across the [initial run](../results/deployment.json) and [repeat](../results/deployment-repeat.json), warm batch-one median latency on an arm64 Mac ranged from 0.792–1.833 µs for float and 0.750–1.792 µs for INT8. The measurements cover tensor input, invocation and output retrieval. Run variability makes a speedup uncertain.
+
+## Reproduce the experiment
+
+Use Python 3.12 from the repository root. The tests use synthetic models and published measurements. They require no dataset download.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest -q
+```
+
+For a full replay, review the [dataset terms](provenance.md) first. The loader checks the UCI archive’s SHA-256. Use a fresh output directory for each run.
+
+```bash
+mkdir -p data
+curl -fL 'https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip' -o data/uci.zip
+export VECLIB_MAXIMUM_THREADS=1
+python -m har.train runs/replay
+python -m har.evaluate runs/replay
+python -m har.report runs/replay
+python -m har.errors runs/replay
+python -m har.uncertainty runs/replay
+```
+
+Compare `runs/replay/summary.csv` with the [reference summary](../results/summary.csv). Exact hashes can vary across platforms. To recalculate only the participant intervals from published scores, run `python -m har.uncertainty results`.
+
 ## Optional loopback check
 
 After evaluation, use a separate environment to keep the broker dependencies isolated. The temporary anonymous broker listens on 127.0.0.1 port 18883. The receiving client verifies the seed 17 artifact against the local deployment manifest. No sensor data is sent.
